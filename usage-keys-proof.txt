@@ -1,0 +1,117 @@
+# openclaw/acpx#1092 real-agent proof, 2026-12-11T07:11Z
+# script: usage-keys.mjs (in the PR body); run as: HOME=<empty dir> node usage-keys.mjs <acpx>/dist/runtime.js <agent launcher>
+# fix  = PR head beefb6804010f149fc3c7c0bf989374d9a60681c; main = a427ae31b4a4223593161052b7f0cba568eac35a
+# agents: opencode-ai 1.19.6 'opencode acp' with free model opencode/big-pickle (no login); Antigravity 'agy acp' 1.5.28
+
+===== oc-pr =====
++  1792ms [in-process] session ready; agent {"name":"OpenCode","version":"1.19.6"}, steer=false
++  5373ms turn req-turn-1 -> {"status":"completed","stopReason":"end_turn","_meta":{}}, 3 chars of reply
++  5375ms getStatus().lastRequestId = "req-turn-1"
++  5375ms getStatus().usage.perRequest keys = ["req-turn-1"]
++  5375ms   perRequest["req-turn-1"] = {"inputTokens":9551,"outputTokens":3,"cachedReadTokens":1792,"totalTokens":11346}
++ 68703ms turn req-turn-2 -> {"status":"completed","stopReason":"end_turn","_meta":{}}, 16 chars of reply
++ 68705ms getStatus().lastRequestId = "req-turn-2"
++ 68705ms getStatus().usage.perRequest keys = ["req-turn-1","req-turn-2"]
++ 68705ms   perRequest["req-turn-2"] = {"inputTokens":104,"outputTokens":7,"cachedReadTokens":11264,"totalTokens":11375}
++ 68705ms agent cannot steer an active turn (capabilities.steer is false): steer part skipped
++ 70813ms [shared queue owner] session ready
++ 79201ms send req-shared-1 -> {"status":"completed","stopReason":"end_turn","_meta":{}}
++ 79201ms send req-shared-2 -> {"status":"completed","stopReason":"end_turn","_meta":{}}
++ 79202ms getStatus().lastRequestId = "req-shared-2"
++ 79202ms getStatus().usage.perRequest keys = ["req-shared-1","req-shared-2"]
++ 79202ms   perRequest["req-shared-1"] = {"inputTokens":9551,"outputTokens":3,"cachedReadTokens":1792,"totalTokens":11346}
++ 79202ms   perRequest["req-shared-2"] = {"inputTokens":105,"outputTokens":36,"cachedReadTokens":11264,"thoughtTokens":19,"totalTokens":11424}
++ 79527ms done
+
+===== oc-main =====
++  1498ms [in-process] session ready; agent {"name":"OpenCode","version":"1.19.6"}, steer=false
++  5768ms turn req-turn-1 -> {"status":"completed","stopReason":"end_turn","_meta":{}}, 269 chars of reply
++  5770ms getStatus().lastRequestId = "req-turn-1"
++  5770ms getStatus().usage.perRequest keys = ["88a35367-11e1-4577-b172-8fba67ff71fc"]
++  5771ms   perRequest["req-turn-1"] = MISSING
++ 67531ms turn req-turn-2 -> {"status":"completed","stopReason":"end_turn","_meta":{}}, 92 chars of reply
++ 67532ms getStatus().lastRequestId = "req-turn-2"
++ 67532ms getStatus().usage.perRequest keys = ["88a35367-11e1-4577-b172-8fba67ff71fc","9615af7c-7b81-4761-8c97-7ee907621a5f"]
++ 67532ms   perRequest["req-turn-2"] = MISSING
++ 67532ms agent cannot steer an active turn (capabilities.steer is false): steer part skipped
++ 69914ms [shared queue owner] session ready
++ 79387ms send req-shared-1 -> {"status":"completed","stopReason":"end_turn","_meta":{}}
++ 79387ms send req-shared-2 -> {"status":"completed","stopReason":"end_turn","_meta":{}}
++ 79389ms getStatus().lastRequestId = "req-shared-2"
++ 79389ms getStatus().usage.perRequest keys = ["d7146558-bd21-491f-a7b0-f60a7f804e2a","4bc4680d-afa1-40e0-bab5-59efbe317830"]
++ 79389ms   perRequest["req-shared-1"] = MISSING
++ 79389ms   perRequest["req-shared-2"] = MISSING
++ 79728ms done
+
+===== agy-pr =====
++   936ms [in-process] session ready; agent {"name":"Antigravity ACP Server","version":"1.5.28"}, steer=true
++  5747ms turn req-turn-1 -> {"status":"completed","stopReason":"end_turn"}, 3 chars of reply
++  5748ms getStatus().lastRequestId = "req-turn-1"
++  5748ms getStatus().usage.perRequest keys = ["req-turn-1"]
++  5748ms   perRequest["req-turn-1"] = {"inputTokens":2202,"outputTokens":35,"cachedReadTokens":11131,"cachedWriteTokens":0,"thoughtTokens":33,"totalTokens":13368}
++  8837ms turn req-turn-2 -> {"status":"completed","stopReason":"end_turn"}, 16 chars of reply
++  8837ms getStatus().lastRequestId = "req-turn-2"
++  8837ms getStatus().usage.perRequest keys = ["req-turn-1","req-turn-2"]
++  8837ms   perRequest["req-turn-2"] = {"inputTokens":2181,"outputTokens":64,"cachedReadTokens":11276,"cachedWriteTokens":0,"thoughtTokens":58,"totalTokens":13521}
++ 13440ms turn req-turn-3 is streaming; runtime.steerTurn({ requestId: "req-steer-1" })
++ 13441ms steer accepted by the agent
++ 34102ms turn req-turn-3 -> {"status":"completed","stopReason":"end_turn"}, ends with BANANA=true
++ 34102ms getStatus().lastRequestId = "req-steer-1"
++ 34102ms getStatus().usage.perRequest keys = ["req-turn-1","req-turn-2","req-steer-1"]
++ 34102ms   perRequest["req-turn-1"] = {"inputTokens":2202,"outputTokens":35,"cachedReadTokens":11131,"cachedWriteTokens":0,"thoughtTokens":33,"totalTokens":13368}
++ 34102ms   perRequest["req-turn-2"] = {"inputTokens":2181,"outputTokens":64,"cachedReadTokens":11276,"cachedWriteTokens":0,"thoughtTokens":58,"totalTokens":13521}
++ 34102ms   perRequest["req-turn-3"] = MISSING
++ 34102ms   perRequest["req-steer-1"] = {"inputTokens":4964,"outputTokens":2922,"cachedReadTokens":25033,"cachedWriteTokens":0,"thoughtTokens":1946,"totalTokens":32919}
++ 35433ms [shared queue owner] session ready
++ 43509ms send req-shared-1 -> {"status":"completed","stopReason":"end_turn"}
++ 43509ms send req-shared-2 -> {"status":"completed","stopReason":"end_turn"}
++ 43510ms getStatus().lastRequestId = "req-shared-2"
++ 43510ms getStatus().usage.perRequest keys = ["req-shared-1","req-shared-2"]
++ 43510ms   perRequest["req-shared-1"] = {"inputTokens":2197,"outputTokens":40,"cachedReadTokens":11131,"cachedWriteTokens":0,"thoughtTokens":38,"totalTokens":13368}
++ 43510ms   perRequest["req-shared-2"] = {"inputTokens":2188,"outputTokens":103,"cachedReadTokens":11271,"cachedWriteTokens":0,"thoughtTokens":48,"totalTokens":13562}
++ 43796ms done
+
+===== agy-main =====
++   823ms [in-process] session ready; agent {"name":"Antigravity ACP Server","version":"1.5.28"}, steer=true
++  4195ms turn req-turn-1 -> {"status":"completed","stopReason":"end_turn"}, 3 chars of reply
++  4196ms getStatus().lastRequestId = "req-turn-1"
++  4196ms getStatus().usage.perRequest keys = ["b999cd3a-9e7e-40c6-8733-a9ca3dc06529"]
++  4196ms   perRequest["req-turn-1"] = MISSING
++ 18148ms turn req-turn-2 -> {"status":"completed","stopReason":"end_turn"}, 16 chars of reply
++ 18149ms getStatus().lastRequestId = "req-turn-2"
++ 18149ms getStatus().usage.perRequest keys = ["b999cd3a-9e7e-40c6-8733-a9ca3dc06529","8932be26-ae59-4bdd-9663-b2111814a7e8"]
++ 18149ms   perRequest["req-turn-2"] = MISSING
++ 23354ms turn req-turn-3 is streaming; runtime.steerTurn({ requestId: "req-steer-1" })
++ 23354ms steer accepted by the agent
++ 47669ms turn req-turn-3 -> {"status":"completed","stopReason":"end_turn"}, ends with BANANA=true
++ 47669ms getStatus().lastRequestId = "req-steer-1"
++ 47669ms getStatus().usage.perRequest keys = ["b999cd3a-9e7e-40c6-8733-a9ca3dc06529","8932be26-ae59-4bdd-9663-b2111814a7e8","971ac080-7e59-4ff3-996e-f76f41c01a0d"]
++ 47669ms   perRequest["req-turn-1"] = MISSING
++ 47669ms   perRequest["req-turn-2"] = MISSING
++ 47669ms   perRequest["req-turn-3"] = MISSING
++ 47669ms   perRequest["req-steer-1"] = MISSING
++ 49780ms [shared queue owner] session ready
++ 58014ms send req-shared-1 -> {"status":"completed","stopReason":"end_turn"}
++ 58014ms send req-shared-2 -> {"status":"completed","stopReason":"end_turn"}
++ 58014ms getStatus().lastRequestId = "req-shared-2"
++ 58015ms getStatus().usage.perRequest keys = ["ab969f21-d38e-43d8-98a0-40c40a50484e","563677fd-e2c1-485f-acc3-b4c90a6a94d0"]
++ 58015ms   perRequest["req-shared-1"] = MISSING
++ 58015ms   perRequest["req-shared-2"] = MISSING
++ 58285ms done
+
+===== agy-pr ACP wire (stdio tap; session/prompt requests and replies with usage; ids, cwd and prompt text redacted) =====
++1435ms ->agent {"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"<tmp>","mcpServers":[]}}
++2140ms ->agent {"jsonrpc":"2.0","id":2,"method":"session/prompt","params":{"sessionId":"<s>","prompt":[..]}}
++5940ms <-agent {"jsonrpc":"2.0","result":{"stopReason":"end_turn","usage":{"inputTokens":2202,"outputTokens":35,"cachedReadTokens":11131,"cachedWriteTokens":0,"thoughtTokens":33,"totalTokens":13368}},"id":2}
++6949ms ->agent {"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"<s>","prompt":[..]}}
++9029ms <-agent {"jsonrpc":"2.0","result":{"stopReason":"end_turn","usage":{"inputTokens":2181,"outputTokens":64,"cachedReadTokens":11276,"cachedWriteTokens":0,"thoughtTokens":58,"totalTokens":13521}},"id":3}
++10039ms ->agent {"jsonrpc":"2.0","id":4,"method":"session/prompt","params":{"sessionId":"<s>","prompt":[..]}}
++14641ms ->agent {"jsonrpc":"2.0","id":5,"method":"session/prompt","params":{"sessionId":"<s>","prompt":[..]}}
++14645ms <-agent {"jsonrpc":"2.0","result":{"stopReason":"end_turn"},"id":4}
++34297ms <-agent {"jsonrpc":"2.0","result":{"stopReason":"end_turn","usage":{"inputTokens":4964,"outputTokens":2922,"cachedReadTokens":25033,"cachedWriteTokens":0,"thoughtTokens":1946,"totalTokens":32919}},"id":5}
++35756ms ->agent {"jsonrpc":"2.0","id":1,"method":"session/new","params":{"cwd":"<tmp>","mcpServers":[]}}
++37151ms ->agent {"jsonrpc":"2.0","id":1,"method":"session/resume","params":{"sessionId":"<s>","cwd":"<tmp>","mcpServers":[]}}
++37759ms ->agent {"jsonrpc":"2.0","id":2,"method":"session/prompt","params":{"sessionId":"<s>","prompt":[..]}}
++39610ms <-agent {"jsonrpc":"2.0","result":{"stopReason":"end_turn","usage":{"inputTokens":2197,"outputTokens":40,"cachedReadTokens":11131,"cachedWriteTokens":0,"thoughtTokens":38,"totalTokens":13368}},"id":2}
++40638ms ->agent {"jsonrpc":"2.0","id":3,"method":"session/prompt","params":{"sessionId":"<s>","prompt":[..]}}
++43699ms <-agent {"jsonrpc":"2.0","result":{"stopReason":"end_turn","usage":{"inputTokens":2188,"outputTokens":103,"cachedReadTokens":11271,"cachedWriteTokens":0,"thoughtTokens":48,"totalTokens":13562}},"id":3}
